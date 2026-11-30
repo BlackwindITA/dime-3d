@@ -1,0 +1,7 @@
+# Materiale privato ricevuto: non va pubblicato
+*.m4a
+*.wav
+PHOTO-*.jpg
+*.pdf
+.DS_Store
+node_modules/
