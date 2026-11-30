@@ -97,8 +97,10 @@ function avvia() {
   function aggiorna() {
     const modello = dima.modulo.costruisci(scelte);
     visualizzatore?.mostra(modello);
-    const daTagliare = modello.pezzi.filter((p) => !p.ferramenta);
-    const ferramenta = modello.pezzi.filter((p) => p.ferramenta);
+    // I pezzi `nascosto` sono doppioni (la seconda vite, il secondo pomello): stanno nel modello ma non in elenco.
+    const inElenco = modello.pezzi.filter((p) => !p.nascosto);
+    const daTagliare = inElenco.filter((p) => !p.ferramenta);
+    const ferramenta = inElenco.filter((p) => p.ferramenta);
     $('#pezzi').replaceChildren(...daTagliare.map((p) => schedaPezzo(p, seleziona)));
     $('#ferramenta').replaceChildren(...ferramenta.map((p) => schedaPezzo(p, seleziona)));
     $('#ferramenta').hidden = $('#t-ferramenta').hidden = ferramenta.length === 0;

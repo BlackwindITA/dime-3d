@@ -65,17 +65,21 @@ function tramaVenatura() {
   for (let i = 0; i < 170; i++) {
     const y = r() * lato;
     const ampiezza = 1 + r() * 5;
-    const passo = 90 + r() * 220;
+    // Un numero intero di onde sulla larghezza: la trama si ripete senza giunte.
+    const onde = 1 + Math.floor(r() * 3);
     const fase = r() * Math.PI * 2;
     ctx.strokeStyle = `rgba(110, 70, 30, ${0.03 + r() * 0.09})`;
     ctx.lineWidth = 0.6 + r() * 2.4;
-    ctx.beginPath();
-    for (let x = 0; x <= lato; x += 16) {
-      const yy = y + Math.sin(x / passo + fase) * ampiezza;
-      if (x === 0) ctx.moveTo(x, yy);
-      else ctx.lineTo(x, yy);
+    // Ogni tratto è ridisegnato una trama più su e una più giù, per chiudere anche in verticale.
+    for (const salto of [-lato, 0, lato]) {
+      ctx.beginPath();
+      for (let x = 0; x <= lato; x += 16) {
+        const yy = y + salto + Math.sin((x / lato) * Math.PI * 2 * onde + fase) * ampiezza;
+        if (x === 0) ctx.moveTo(x, yy);
+        else ctx.lineTo(x, yy);
+      }
+      ctx.stroke();
     }
-    ctx.stroke();
   }
   const trama = tramaDaTela(tela);
   trama.repeat.set(1 / 256, 1 / 256);
