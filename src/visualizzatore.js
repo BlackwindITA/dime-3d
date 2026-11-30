@@ -13,8 +13,9 @@ const STIMATA = 0xc2410c;
 const SPIGOLI = 0x4a3826;
 
 const CAMPO_VISIVO = 35; // gradi, camera prospettica
-// Una quota vista quasi di taglio è illeggibile: oltre questa soglia si nasconde.
-const SOGLIA_DI_TAGLIO = 0.92;
+// Una quota giace in un piano (linea di misura + linee di richiamo). Vista quasi di taglio è
+// illeggibile: si nasconde quando lo sguardo forma con quel piano meno di circa 7°.
+const SOGLIA_DI_TAGLIO = 0.12;
 
 export const VISTE = {
   '3d': { direzione: [0.55, 0.32, 1], ortogonale: false },
@@ -142,14 +143,17 @@ function creaPezzo(pezzo, indice) {
     opacity: opacita,
     depthWrite: opacita === 1,
   };
-  const colore = aspetto.colori[indice % aspetto.colori.length];
+  // `tinta` fissa il tono (per pezzi che devono sembrare uno solo), altrimenti si alternano.
+  const colore = aspetto.colori[(pezzo.tinta ?? indice) % aspetto.colori.length];
   const venatura = aspetto.venatura ? trame.venatura(pezzo.h > pezzo.l) : null;
   const spessoreTotale = pezzo.strati ? pezzo.strati.reduce((somma, s) => somma + s.s, 0) : pezzo.s;
   const materiali = [
     new THREE.MeshStandardMaterial({ ...comune, color: colore, map: venatura }),
-    aspetto.strati
+    // `bordoPieno`: nei profili estrusi le facce grandi sono i fianchi dell'estrusione,
+    // quindi niente strati del multistrato ma venatura nel verso della lunghezza.
+    aspetto.strati && !pezzo.bordoPieno
       ? new THREE.MeshStandardMaterial({ ...comune, color: 0xffffff, map: trame.strato(spessoreTotale) })
-      : new THREE.MeshStandardMaterial({ ...comune, color: colore, map: venatura }),
+      : new THREE.MeshStandardMaterial({ ...comune, color: colore, map: aspetto.venatura ? trame.venatura(Boolean(pezzo.bordoPieno)) : null }),
   ];
   const spigoli = new LineSegments2(
     new LineSegmentsGeometry().setPositions(creaSpigoli(pezzo)),
@@ -295,8 +299,7 @@ export function creaVisualizzatore(contenitore) {
       gruppo,
       elemento,
       geometrie: [continui.geometry, richiami.geometry],
-      verso: new THREE.Vector3(...calcolo.verso),
-      dir: new THREE.Vector3(...q.dir).normalize(),
+      normale: new THREE.Vector3(...calcolo.verso).cross(new THREE.Vector3(...q.dir).normalize()).normalize(),
       centro: new THREE.Vector3(...calcolo.etichetta),
       punti: [...calcolo.linea, ...calcolo.richiami.flat()],
     };
@@ -419,9 +422,7 @@ export function creaVisualizzatore(contenitore) {
         for (const v of q.varianti) {
           if (camera.isOrthographicCamera) camera.getWorldDirection(direzioneVista);
           else direzioneVista.copy(centroQuota.copy(v.centro).add(q.padre.gruppo.position)).sub(camera.position).normalize();
-          const diTaglio =
-            Math.abs(v.verso.dot(direzioneVista)) > SOGLIA_DI_TAGLIO ||
-            Math.abs(v.dir.dot(direzioneVista)) > SOGLIA_DI_TAGLIO;
+          const diTaglio = Math.abs(v.normale.dot(direzioneVista)) < SOGLIA_DI_TAGLIO;
           if (!diTaglio) {
             scelta = v;
             break;

@@ -53,3 +53,19 @@ export function quota(pezzo, a, b, dir, dist, extra = {}) {
 export function sceltePredefinite(opzioni) {
   return Object.fromEntries(opzioni.map((o) => [o.id, o.predefinito]));
 }
+
+/**
+ * Sposta di `d` un pezzo (la sua posizione) o una quota (i suoi punti, anche quelli alternativi).
+ * Serve a mettere di fianco le parti che un disegno mostra separate, senza che si coprano.
+ */
+export function sposta(elemento, d) {
+  if (!d) return elemento;
+  const piu = (p) => p.map((v, i) => v + d[i]);
+  if (elemento.pos) return { ...elemento, pos: piu(elemento.pos) };
+  const alt = elemento.alt && {
+    ...elemento.alt,
+    ...(elemento.alt.a ? { a: piu(elemento.alt.a) } : {}),
+    ...(elemento.alt.b ? { b: piu(elemento.alt.b) } : {}),
+  };
+  return { ...elemento, a: piu(elemento.a), b: piu(elemento.b), ...(alt ? { alt } : {}) };
+}

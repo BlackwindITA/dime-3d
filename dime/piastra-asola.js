@@ -3,7 +3,7 @@
 // La piastra è vista dal lato della fresa (z = 10); la scanalatura larga 20 è sulla faccia
 // opposta (z = 0). Gli accessori sono disegnati di fianco, orientati come quando sono montati:
 // la lama d'alluminio nella scanalatura, le viti che salgono nell'asola, perno e battuta in giù.
-import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola, tondo } from './aiuti.js';
+import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, sposta, tavola, tondo } from './aiuti.js';
 import { foriBaseFresa, NOTA_FORI_BASE } from './fresa.js';
 
 export const id = 'piastra-asola';
@@ -133,11 +133,20 @@ export function costruisci() {
 
   const note = [
     'Misure in mm, ricavate dal disegno originale.',
-    'Il cursore e la squadretta sono disegnati di fianco alla piastra, orientati come quando sono montati: la lama nella scanalatura, le viti che salgono nell\'asola e si stringono dal lato della fresa.',
+    'Il cursore e la squadretta sono disegnati di fianco alla piastra e più indietro, orientati come quando sono montati: la lama nella scanalatura, le viti che salgono nell\'asola e si stringono dal lato della fresa.',
     `Non sono quotate, e sono quindi stimate: l'altezza del foro Ø36 (${FORO_DAL_BASSO} mm dal basso, in arancione), la profondità della scanalatura (${PROFONDITA_SCANALATURA} mm) e la sporgenza di viti e perno.`,
     NOTA_FORI_BASE,
     'Nel disegno i fori per la base della fresa sono svasati dal lato della scanalatura: qui sono fori semplici.',
   ];
 
-  return { pezzi, quote, note };
+  // Gli accessori stanno di fianco alla piastra e più indietro, così non si coprono in nessuna vista.
+  const diCursore = new Set(['cursore', 'cursore-vite-1', 'cursore-vite-2', 'perno']);
+  const diSquadretta = new Set(['battuta', 'lama', 'lama-vite-1', 'lama-vite-2']);
+  const scarto = (idPezzo) => (diCursore.has(idPezzo) ? [0, 0, -70] : diSquadretta.has(idPezzo) ? [0, 0, -150] : null);
+
+  return {
+    pezzi: pezzi.map((p) => sposta(p, scarto(p.id))),
+    quote: quote.map((q) => sposta(q, scarto(q.pezzo))),
+    note,
+  };
 }

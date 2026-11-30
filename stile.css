@@ -213,6 +213,8 @@ a {
 
 .pannello {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   align-content: start;
   gap: 12px;
   padding: 4px 16px 32px;
@@ -293,9 +295,9 @@ a {
 
 .pezzo {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px 12px;
+  gap: 4px;
   width: 100%;
+  min-width: 0;
   padding: 12px;
   border: 1px solid var(--riga);
   border-radius: 8px;
@@ -323,12 +325,12 @@ a {
 .pezzo__misure {
   font-weight: 650;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  color: var(--accento);
 }
 
 .pezzo__dettagli {
-  grid-column: 1 / -1;
   display: grid;
+  margin-top: 4px;
   gap: 4px;
   color: var(--inchiostro-tenue);
   font-size: 0.9rem;
