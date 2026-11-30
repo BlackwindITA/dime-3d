@@ -1,0 +1,8 @@
+Ritaglio di poligoni (unione e differenza), usato da src/geometria.js.
+
+File presi da npm tramite jsDelivr, senza modifiche tranne le due righe di import
+in testa a polygon-clipping.esm.js, riscritte per puntare ai file locali:
+
+- polygon-clipping 0.15.7  dist/polygon-clipping.esm.js   licenza MIT        https://github.com/mfogel/polygon-clipping
+- splaytree 3.1.2          dist/splay.esm.js              licenza MIT        https://github.com/w8r/splay-tree
+- robust-predicates 3.0.2  esm/orient2d.js, esm/util.js   licenza Unlicense  https://github.com/mourner/robust-predicates

@@ -132,7 +132,6 @@ export function costruisci(opz = {}) {
     ...(conAsola
       ? [`La larghezza dell'asola non è quotata nel disegno: i ${LARGHEZZA_ASOLA} mm sono stimati dall'immagine (in arancione sul modello).`]
       : ['Il disegno originale mostra un\'asola sopra il foro Ø20: qui è nascosta.']),
-    'Il disegno non dice quale pezzo sta davanti: qui il montante è davanti alla base. Se fosse il contrario la dima sarebbe la stessa, specchiata, con le stesse misure.',
   ];
 
   return { pezzi, quote, note };

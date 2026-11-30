@@ -1,17 +1,16 @@
-// Scena 3D di una dima: pezzi in legno, quote, viste, esploso, evidenziazione.
+// Scena 3D di una dima: pezzi, quote, viste, esploso, evidenziazione. E le miniature per la home.
 import * as THREE from '../vendor/three.module.min.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from '../vendor/CSS2DRenderer.js';
 import { LineSegments2 } from '../vendor/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from '../vendor/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from '../vendor/lines/LineMaterial.js';
-import { creaGeometria } from './geometria.js';
+import { creaGeometria, creaSpigoli } from './geometria.js';
 import { calcolaQuota } from './quote.js';
 
 const INCHIOSTRO = 0x22303c;
 const STIMATA = 0xc2410c;
 const SPIGOLI = 0x4a3826;
-const LEGNO = [0xd9bb8c, 0xe6cda3];
 
 const CAMPO_VISIVO = 35; // gradi, camera prospettica
 // Una quota vista quasi di taglio è illeggibile: oltre questa soglia si nasconde.
@@ -23,6 +22,16 @@ export const VISTE = {
   lato: { direzione: [1, 0, 0], ortogonale: true },
   // Quasi a piombo: con lo scarto minimo verso z il davanti del pezzo resta in basso sullo schermo.
   sopra: { direzione: [0, 1, 1e-4], ortogonale: true },
+};
+
+// Aspetto dei materiali. `strati`: bordo a strati del multistrato; `venatura`: fibra del legno.
+const MATERIALI = {
+  multistrato: { colori: [0xd9bb8c, 0xe6cda3], venatura: true, strati: true },
+  legno: { colori: [0xd2b183], venatura: true },
+  legnoScuro: { colori: [0x94714a], venatura: true },
+  alluminio: { colori: [0xb9bdc1], ruvidezza: 0.45 },
+  acciaio: { colori: [0x8b9097], ruvidezza: 0.4 },
+  acrilico: { colori: [0xc4eef3], ruvidezza: 0.15, opacita: 0.42 },
 };
 
 /** Generatore di numeri casuali ripetibile, così la venatura è sempre la stessa. */
@@ -94,6 +103,118 @@ function tramaStrati(spessore) {
   return trama;
 }
 
+/** Le trame si creano una volta sola e si riusano tra visualizzatore e miniature. */
+const trame = {
+  venature: null,
+  strati: new Map(),
+  venatura(verticale) {
+    if (!this.venature) {
+      const orizzontale = tramaVenatura();
+      const ruotata = orizzontale.clone();
+      ruotata.rotation = Math.PI / 2;
+      ruotata.needsUpdate = true;
+      this.venature = { orizzontale, ruotata };
+    }
+    return verticale ? this.venature.ruotata : this.venature.orizzontale;
+  },
+  strato(spessore) {
+    if (!this.strati.has(spessore)) this.strati.set(spessore, tramaStrati(spessore));
+    return this.strati.get(spessore);
+  },
+};
+
+/** Mesh e spigoli di un pezzo, già nella posizione di montaggio. */
+function creaPezzo(pezzo, indice) {
+  const aspetto = MATERIALI[pezzo.materiale ?? 'multistrato'];
+  const geometria = creaGeometria(pezzo);
+  const opacita = aspetto.opacita ?? 1;
+  const comune = {
+    roughness: aspetto.ruvidezza ?? 0.85,
+    metalness: 0,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+    transparent: opacita < 1,
+    opacity: opacita,
+    depthWrite: opacita === 1,
+  };
+  const colore = aspetto.colori[indice % aspetto.colori.length];
+  const venatura = aspetto.venatura ? trame.venatura(pezzo.h > pezzo.l) : null;
+  const spessoreTotale = pezzo.strati ? pezzo.strati.reduce((somma, s) => somma + s.s, 0) : pezzo.s;
+  const materiali = [
+    new THREE.MeshStandardMaterial({ ...comune, color: colore, map: venatura }),
+    aspetto.strati
+      ? new THREE.MeshStandardMaterial({ ...comune, color: 0xffffff, map: trame.strato(spessoreTotale) })
+      : new THREE.MeshStandardMaterial({ ...comune, color: colore, map: venatura }),
+  ];
+  const spigoli = new LineSegments2(
+    new LineSegmentsGeometry().setPositions(creaSpigoli(pezzo)),
+    new LineMaterial({ color: SPIGOLI, linewidth: 1.3, transparent: true }),
+  );
+  const gruppo = new THREE.Group();
+  gruppo.add(new THREE.Mesh(geometria, materiali), spigoli);
+  return { pezzo, gruppo, materiali, spigoli, geometria, opacita };
+}
+
+function eliminaPezzo(p) {
+  p.geometria.dispose();
+  p.spigoli.geometry.dispose();
+  p.spigoli.material.dispose();
+  p.materiali.forEach((m) => m.dispose());
+}
+
+function aggiungiLuci(scena) {
+  // Molta luce diffusa e poca diretta: il legno resta chiaro da ogni lato.
+  scena.add(new THREE.HemisphereLight(0xffffff, 0xcdbfa8, 2.1));
+  const luce = new THREE.DirectionalLight(0xffffff, 1.2);
+  scena.add(luce, luce.target);
+  return luce;
+}
+
+const scostamentoLuce = new THREE.Vector3();
+/** La luce segue chi guarda, così il pezzo è leggibile da ogni lato. */
+function puntaLuce(luce, camera, centro, raggio) {
+  camera.updateMatrixWorld();
+  scostamentoLuce.set(0.3, 0.5, 0).transformDirection(camera.matrixWorld).multiplyScalar(raggio);
+  luce.position.copy(camera.position).add(scostamentoLuce);
+  luce.target.position.copy(centro);
+  luce.target.updateMatrixWorld();
+}
+
+/**
+ * Orienta la camera lungo `direzione` e misura l'ingombro sugli assi dello schermo.
+ * Restituisce il mezzo ingombro (l, h) e la distanza minima perché tutto stia nel cono visivo.
+ */
+function misuraInquadratura(camera, scatola, direzione, aspetto) {
+  const sfera = scatola.getBoundingSphere(new THREE.Sphere());
+  const centro = sfera.center;
+  const raggio = Math.max(sfera.radius, 1);
+  camera.position.copy(centro).addScaledVector(direzione, raggio * 4);
+  camera.lookAt(centro);
+  camera.updateMatrixWorld();
+  const destra = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+  const su = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+  const tangenteV = Math.tan(THREE.MathUtils.degToRad(CAMPO_VISIVO) / 2);
+  const tangenteH = tangenteV * aspetto;
+  const spigolo = new THREE.Vector3();
+  let l = 0;
+  let h = 0;
+  let distanza = 0;
+  for (const x of [scatola.min.x, scatola.max.x]) {
+    for (const y of [scatola.min.y, scatola.max.y]) {
+      for (const z of [scatola.min.z, scatola.max.z]) {
+        spigolo.set(x, y, z).sub(centro);
+        const aDestra = Math.abs(spigolo.dot(destra));
+        const inAlto = Math.abs(spigolo.dot(su));
+        l = Math.max(l, aDestra);
+        h = Math.max(h, inAlto);
+        distanza = Math.max(distanza, spigolo.dot(direzione) + Math.max(aDestra / tangenteH, inAlto / tangenteV));
+      }
+    }
+  }
+  return { centro, raggio, l, h, distanza };
+}
+
 function geometriaSegmenti(segmenti) {
   return new LineSegmentsGeometry().setPositions(segmenti.flat(2));
 }
@@ -109,10 +230,7 @@ export function creaVisualizzatore(contenitore) {
   contenitore.append(etichette.domElement);
 
   const scena = new THREE.Scene();
-  // Molta luce diffusa e poca diretta: il legno resta chiaro da ogni lato.
-  scena.add(new THREE.HemisphereLight(0xffffff, 0xcdbfa8, 2.1));
-  const luce = new THREE.DirectionalLight(0xffffff, 1.2);
-  scena.add(luce, luce.target);
+  const luce = aggiungiLuci(scena);
 
   const prospettica = new THREE.PerspectiveCamera(CAMPO_VISIVO, 1, 1, 10000);
   const ortogonale = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 10000);
@@ -124,16 +242,6 @@ export function creaVisualizzatore(contenitore) {
     }),
   );
   let camera = prospettica;
-
-  const venatura = tramaVenatura();
-  const venaturaVerticale = venatura.clone();
-  venaturaVerticale.rotation = Math.PI / 2;
-  venaturaVerticale.needsUpdate = true;
-  const stratiPerSpessore = new Map();
-  const strati = (s) => {
-    if (!stratiPerSpessore.has(s)) stratiPerSpessore.set(s, tramaStrati(s));
-    return stratiPerSpessore.get(s);
-  };
 
   const materialeLinea = (colore, tratteggio) =>
     new LineMaterial({
@@ -162,26 +270,6 @@ export function creaVisualizzatore(contenitore) {
   let vistaCorrente = null;
   let mezzoIngombroVista = { l: 1, h: 1 };
   let richiesto = false;
-
-  function creaPezzo(pezzo, indice) {
-    const geometria = creaGeometria(pezzo);
-    const comune = { roughness: 0.85, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
-    const materiali = [
-      new THREE.MeshStandardMaterial({
-        ...comune,
-        color: LEGNO[indice % LEGNO.length],
-        map: pezzo.h > pezzo.l ? venaturaVerticale : venatura,
-      }),
-      new THREE.MeshStandardMaterial({ ...comune, color: 0xffffff, map: strati(pezzo.s) }),
-    ];
-    const spigoli = new LineSegments2(
-      new LineSegmentsGeometry().fromEdgesGeometry(new THREE.EdgesGeometry(geometria, 25)),
-      new LineMaterial({ color: SPIGOLI, linewidth: 1.3, transparent: true }),
-    );
-    const gruppo = new THREE.Group();
-    gruppo.add(new THREE.Mesh(geometria, materiali), spigoli);
-    return { pezzo, gruppo, materiali, spigoli, geometria };
-  }
 
   function creaVariante(q) {
     const calcolo = calcolaQuota(q);
@@ -213,10 +301,7 @@ export function creaVisualizzatore(contenitore) {
   function svuota() {
     for (const p of pezziAttivi) {
       scena.remove(p.gruppo);
-      p.geometria.dispose();
-      p.spigoli.geometry.dispose();
-      p.spigoli.material.dispose();
-      p.materiali.forEach((m) => m.dispose());
+      eliminaPezzo(p);
     }
     for (const q of quoteAttive) {
       for (const v of q.varianti) {
@@ -262,19 +347,15 @@ export function creaVisualizzatore(contenitore) {
   function applicaEvidenza() {
     for (const p of pezziAttivi) {
       const attenuato = evidenziato !== null && evidenziato !== p.pezzo.id;
+      const opacita = attenuato ? Math.min(0.14, p.opacita) : p.opacita;
       for (const m of p.materiali) {
-        m.transparent = attenuato;
-        m.opacity = attenuato ? 0.14 : 1;
-        m.depthWrite = !attenuato;
+        m.transparent = opacita < 1;
+        m.opacity = opacita;
+        m.depthWrite = opacita === 1;
         m.needsUpdate = true;
       }
       p.spigoli.material.opacity = attenuato ? 0.25 : 1;
     }
-  }
-
-  function centroERaggio() {
-    const sfera = ingombroScena.getBoundingSphere(new THREE.Sphere());
-    return { centro: sfera.center, raggio: Math.max(sfera.radius, 1) };
   }
 
   function aggiornaProiezione() {
@@ -296,57 +377,27 @@ export function creaVisualizzatore(contenitore) {
     const vista = VISTE[nome];
     if (!vista) return;
     vistaCorrente = nome;
-    const { centro, raggio } = centroERaggio();
     const direzione = new THREE.Vector3(...vista.direzione).normalize();
     camera = vista.ortogonale ? ortogonale : prospettica;
     for (const [altra, c] of comandi) c.enabled = altra === camera;
 
-    // Prima si orienta la camera, poi si misura l'ingombro sugli assi dello schermo
-    // per riempire bene il riquadro, qualunque sia la sua proporzione.
-    camera.position.copy(centro).addScaledVector(direzione, raggio * 4);
-    camera.lookAt(centro);
-    camera.updateMatrixWorld();
-    const destra = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
-    const su = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
-    const aspetto = aggiornaProiezione();
-    const tangenteV = Math.tan(THREE.MathUtils.degToRad(CAMPO_VISIVO) / 2);
-    const tangenteH = tangenteV * aspetto;
-
-    const { min, max } = ingombroScena;
-    const spigolo = new THREE.Vector3();
-    let l = 0;
-    let h = 0;
-    let distanza = 0;
-    for (const x of [min.x, max.x]) {
-      for (const y of [min.y, max.y]) {
-        for (const z of [min.z, max.z]) {
-          spigolo.set(x, y, z).sub(centro);
-          const aDestra = Math.abs(spigolo.dot(destra));
-          const inAlto = Math.abs(spigolo.dot(su));
-          l = Math.max(l, aDestra);
-          h = Math.max(h, inAlto);
-          // Distanza minima perché questo spigolo resti dentro il cono visivo.
-          distanza = Math.max(distanza, spigolo.dot(direzione) + Math.max(aDestra / tangenteH, inAlto / tangenteV));
-        }
-      }
-    }
+    const misura = misuraInquadratura(camera, ingombroScena, direzione, aggiornaProiezione());
+    let distanza = misura.distanza * 1.05;
     if (vista.ortogonale) {
-      mezzoIngombroVista = { l, h };
-      distanza = raggio * 4;
+      mezzoIngombroVista = { l: misura.l, h: misura.h };
+      distanza = misura.raggio * 4;
       aggiornaProiezione();
-    } else {
-      distanza *= 1.05;
     }
-    camera.position.copy(centro).addScaledVector(direzione, distanza);
+    camera.position.copy(misura.centro).addScaledVector(direzione, distanza);
     camera.zoom = 1;
     camera.near = distanza / 100;
     camera.far = distanza * 10;
     camera.updateProjectionMatrix();
 
     const c = comandi.get(camera);
-    c.target.copy(centro);
-    c.minDistance = raggio * 0.3;
-    c.maxDistance = raggio * 8;
+    c.target.copy(misura.centro);
+    c.minDistance = misura.raggio * 0.3;
+    c.maxDistance = misura.raggio * 8;
     c.minZoom = 0.4;
     c.maxZoom = 12;
     c.update();
@@ -383,16 +434,10 @@ export function creaVisualizzatore(contenitore) {
     requestAnimationFrame(disegna);
   }
 
-  const scostamentoLuce = new THREE.Vector3();
   function disegna() {
     richiesto = false;
-    // La luce segue chi guarda, così il pezzo è leggibile da ogni lato.
-    const { centro, raggio } = centroERaggio();
-    camera.updateMatrixWorld();
-    scostamentoLuce.set(0.3, 0.5, 0).transformDirection(camera.matrixWorld).multiplyScalar(raggio);
-    luce.position.copy(camera.position).add(scostamentoLuce);
-    luce.target.position.copy(centro);
-    luce.target.updateMatrixWorld();
+    const sfera = ingombroScena.getBoundingSphere(new THREE.Sphere());
+    puntaLuce(luce, camera, sfera.center, Math.max(sfera.radius, 1));
     aggiornaQuote();
     renderer.render(scena, camera);
     etichette.render(scena, camera);
@@ -426,5 +471,43 @@ export function creaVisualizzatore(contenitore) {
       applicaEvidenza();
       richiedi();
     },
+  };
+}
+
+/**
+ * Prepara un disegnatore di miniature: una sola tela WebGL riusata per tutte le dime.
+ * La funzione restituita disegna i pezzi in vista 3D e ne dà l'immagine come indirizzo `data:`.
+ */
+export function creaMiniature(larghezza = 640, altezza = 400) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(larghezza, altezza, false);
+  const scena = new THREE.Scene();
+  const luce = aggiungiLuci(scena);
+  const camera = new THREE.PerspectiveCamera(CAMPO_VISIVO, larghezza / altezza, 1, 10000);
+  const direzione = new THREE.Vector3(...VISTE['3d'].direzione).normalize();
+
+  return function miniatura(pezzi) {
+    const scatola = new THREE.Box3();
+    const oggetti = pezzi.map(creaPezzo);
+    for (const o of oggetti) {
+      scena.add(o.gruppo);
+      o.geometria.computeBoundingBox();
+      scatola.union(o.geometria.boundingBox);
+    }
+    const misura = misuraInquadratura(camera, scatola, direzione, larghezza / altezza);
+    const distanza = misura.distanza * 1.08;
+    camera.position.copy(misura.centro).addScaledVector(direzione, distanza);
+    camera.near = distanza / 100;
+    camera.far = distanza * 10;
+    camera.updateProjectionMatrix();
+    puntaLuce(luce, camera, misura.centro, misura.raggio);
+    renderer.render(scena, camera);
+    const immagine = renderer.domElement.toDataURL('image/png');
+    for (const o of oggetti) {
+      scena.remove(o.gruppo);
+      eliminaPezzo(o);
+    }
+    return immagine;
   };
 }

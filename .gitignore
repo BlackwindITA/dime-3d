@@ -5,3 +5,4 @@ PHOTO-*.jpg
 *.pdf
 .DS_Store
 node_modules/
+PDF/

@@ -29,23 +29,32 @@ function mostraErrore(titolo, testo) {
 const mm = (valore) => formattaMisura(valore);
 
 function righeForo(foro) {
+  if (foro.muto) return [];
+  if (foro.testo) return [foro.testo];
   const righe = [`Foro Ø${mm(foro.d)}: centro a ${mm(foro.x)} mm da sinistra e ${mm(foro.y)} mm dal basso.`];
   if (foro.asola) {
+    const circa = foro.asola.stimata ? 'circa ' : '';
+    const stimata = foro.asola.stimata ? ' (misura stimata)' : '';
     righe.push(
-      `Asola larga ${foro.asola.stimata ? 'circa ' : ''}${mm(foro.asola.larghezza)} mm dal bordo superiore al foro Ø${mm(foro.d)}` +
-        `${foro.asola.stimata ? ' (misura stimata)' : ''}.`,
+      foro.asola.testo ??
+        `Asola larga ${circa}${mm(foro.asola.larghezza)} mm dal foro Ø${mm(foro.d)} al bordo${stimata}.`,
     );
   }
   return righe;
 }
 
 function schedaPezzo(pezzo, suSelezione) {
-  const righe = [...pezzo.fori.flatMap(righeForo), ...(pezzo.montaggio ? [pezzo.montaggio] : [])];
+  const righe = [
+    ...(pezzo.fori ?? []).flatMap(righeForo),
+    ...(pezzo.dettagli ?? []),
+    ...(pezzo.montaggio ? [pezzo.montaggio] : []),
+  ];
+  const misure = pezzo.misure ?? `${mm(pezzo.l)} × ${mm(pezzo.h)} × ${mm(pezzo.s)} mm`;
   const bottone = elemento(
     'button',
     { type: 'button', class: 'pezzo', 'aria-pressed': 'false', 'data-pezzo': pezzo.id },
     elemento('span', { class: 'pezzo__nome' }, pezzo.nome),
-    elemento('span', { class: 'pezzo__misure' }, `${mm(pezzo.l)} × ${mm(pezzo.h)} × ${mm(pezzo.s)} mm`),
+    elemento('span', { class: 'pezzo__misure' }, misure),
     elemento('ul', { class: 'pezzo__dettagli' }, ...righe.map((r) => elemento('li', {}, r))),
   );
   bottone.addEventListener('click', () => suSelezione(pezzo.id));
@@ -88,7 +97,11 @@ function avvia() {
   function aggiorna() {
     const modello = dima.modulo.costruisci(scelte);
     visualizzatore?.mostra(modello);
-    $('#pezzi').replaceChildren(...modello.pezzi.map((p) => schedaPezzo(p, seleziona)));
+    const daTagliare = modello.pezzi.filter((p) => !p.ferramenta);
+    const ferramenta = modello.pezzi.filter((p) => p.ferramenta);
+    $('#pezzi').replaceChildren(...daTagliare.map((p) => schedaPezzo(p, seleziona)));
+    $('#ferramenta').replaceChildren(...ferramenta.map((p) => schedaPezzo(p, seleziona)));
+    $('#ferramenta').hidden = $('#t-ferramenta').hidden = ferramenta.length === 0;
     for (const b of document.querySelectorAll('.pezzo')) {
       b.setAttribute('aria-pressed', String(b.dataset.pezzo === evidenziato));
     }
