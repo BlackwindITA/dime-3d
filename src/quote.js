@@ -21,7 +21,8 @@ export function formattaMisura(mm) {
 }
 
 /**
- * @param q { a, b, dir, dist, spostaTesto?, testo?, prefisso? }
+ * @param q { a, b, dir, dist, spostaTesto?, staccoTesto?, testo?, prefisso? }
+ *   spostaTesto sposta l'etichetta lungo la linea di misura, staccoTesto la porta oltre.
  * @returns {{
  *   misura: number, testo: string, verso: number[],
  *   linea: number[][], richiami: number[][][], tacche: number[][][], etichetta: number[]
@@ -49,7 +50,10 @@ export function calcolaQuota(q) {
   const tacca = (estremo) => [differenza(estremo, diagonale), somma(estremo, diagonale)];
 
   const centro = per(somma(a1, b1), 0.5);
-  const etichetta = somma(centro, per(verso, q.spostaTesto ?? 0));
+  const etichetta = somma(
+    somma(centro, per(verso, q.spostaTesto ?? 0)),
+    per(dir, q.staccoTesto ?? 0),
+  );
 
   return {
     misura,

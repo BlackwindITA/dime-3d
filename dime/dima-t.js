@@ -100,9 +100,18 @@ export function costruisci(opz = {}) {
     { a: [xDestraMontante, MONTANTE.h, zMontante], b: [xDestraMontante, BASE.h, zMontante], dir: DESTRA, dist: BASE.l - xDestraMontante + 25, alt: { dir: DIETRO, dist: zMontante + 20 }, pezzo: 'montante' },
     { a: [xDestraMontante, MONTANTE.h, zMontante], b: [xDestraMontante, 0, zMontante], dir: DESTRA, dist: BASE.l - xDestraMontante + 50, alt: { dir: DIETRO, dist: zMontante + 40 }, pezzo: 'montante' },
 
-    // Spessori.
-    { a: [BASE.l, 0, 0], b: [BASE.l, 0, zBase], dir: SOTTO, dist: 20, alt: { dir: DESTRA, dist: 20 }, pezzo: 'base' },
-    { a: [xDestraMontante, 0, zBase], b: [xDestraMontante, 0, zMontante], dir: SOTTO, dist: 20, alt: { dir: DESTRA, dist: BASE.l - xDestraMontante + 20 }, pezzo: 'montante' },
+    // Spessori: sugli angoli a sinistra, dove non si confondono con le altre quote.
+    // Nella vista di lato passano sotto i pezzi, come nel disegno.
+    { a: [0, 0, 0], b: [0, 0, zBase], dir: SINISTRA, dist: 15, staccoTesto: 8, alt: { dir: SOTTO, dist: 14 }, pezzo: 'base' },
+    {
+      a: [MONTANTE.x, MONTANTE.h, zBase],
+      b: [MONTANTE.x, MONTANTE.h, zMontante],
+      dir: SINISTRA,
+      dist: 15,
+      staccoTesto: 8,
+      alt: { a: [MONTANTE.x, 0, zBase], b: [MONTANTE.x, 0, zMontante], dir: SOTTO, dist: 14 },
+      pezzo: 'montante',
+    },
   ];
 
   if (conAsola) {

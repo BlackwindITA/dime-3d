@@ -25,6 +25,9 @@ Si parte da una sola dima (la "dima a T" del disegno campione). Le altre si aggi
 | `src/quote.js` | Disegno delle quote: linee di richiamo, linea di misura, etichetta |
 | `src/visualizzatore.js` | Scena, camere, controlli, viste, esploso, evidenziazione |
 | `src/pagina.js` | Collega il visualizzatore ai comandi della pagina e alla lista pezzi |
+| `src/sagoma.js` | Sagoma frontale in SVG di una dima, per le schede della home |
+| `src/home.js` | Costruisce le schede della home dall'elenco delle dime |
+| `stile.css` | Stile comune alle due pagine |
 | `test/*.test.js` | Verifiche numeriche con `node --test` |
 
 ## Formato di una dima

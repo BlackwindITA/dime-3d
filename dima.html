@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dime 3D</title>
+  <link rel="stylesheet" href="stile.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9bb8c' stroke='%234a3826' stroke-width='1.5' d='M11 3h10v15h8v11H3V18h8z'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%23fff' stroke='%234a3826'/%3E%3C/svg%3E">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body class="pagina-dima">
+  <header class="testata">
+    <a class="testata__indietro" href="./">← Tutte le dime</a>
+    <div>
+      <h1 id="titolo">Dima</h1>
+      <p id="descrizione"></p>
+    </div>
+  </header>
+
+  <section id="avviso" class="avviso" hidden></section>
+
+  <main id="banco" class="banco">
+    <section class="scena" aria-label="Modello 3D">
+      <div id="tela" class="tela"></div>
+      <div id="comandi-scena" class="scena__comandi">
+        <div class="viste" role="group" aria-label="Vista">
+          <button type="button" data-vista="3d" aria-pressed="true">3D</button>
+          <button type="button" data-vista="fronte" aria-pressed="false">Fronte</button>
+          <button type="button" data-vista="lato" aria-pressed="false">Lato</button>
+          <button type="button" data-vista="sopra" aria-pressed="false">Sopra</button>
+        </div>
+        <p class="aiuto aiuto--mouse">Trascina per ruotare · rotella per ingrandire · tasto destro per spostare</p>
+        <p class="aiuto aiuto--tocco">Un dito per ruotare · due dita per ingrandire e spostare</p>
+      </div>
+    </section>
+
+    <aside class="pannello">
+      <section class="riquadro" aria-labelledby="t-comandi">
+        <h2 id="t-comandi">Comandi</h2>
+        <label class="interruttore" for="quote">
+          <input type="checkbox" id="quote" checked>
+          <span>Mostra le quote</span>
+        </label>
+        <div id="opzioni"></div>
+        <label class="cursore" for="esploso">
+          <span>Separa i pezzi <output id="esploso-valore" for="esploso">montata</output></span>
+          <input type="range" id="esploso" min="0" max="80" step="1" value="0">
+        </label>
+      </section>
+
+      <section class="riquadro" aria-labelledby="t-pezzi">
+        <h2 id="t-pezzi">Pezzi da tagliare</h2>
+        <p class="riquadro__guida">Larghezza × altezza × spessore. Tocca un pezzo per evidenziarlo nel modello.</p>
+        <ul id="pezzi" class="pezzi"></ul>
+      </section>
+
+      <section class="riquadro" aria-labelledby="t-note">
+        <h2 id="t-note">Note</h2>
+        <ul id="note" class="note"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="src/pagina.js"></script>
+</body>
+</html>

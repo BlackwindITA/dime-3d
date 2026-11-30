@@ -45,6 +45,11 @@ test('spostaTesto sposta l\'etichetta lungo la linea di misura', () => {
   assert.deepEqual(q.etichetta, [-25, 78, 0]);
 });
 
+test('staccoTesto porta l\'etichetta oltre la linea di misura, per le quote piccole', () => {
+  const q = calcolaQuota({ a: [0, 0, 0], b: [0, 0, 9], dir: [-1, 0, 0], dist: 15, staccoTesto: 8 });
+  assert.deepEqual(q.etichetta, [-23, 0, 4.5]);
+});
+
 test('testo e prefisso personalizzano l\'etichetta', () => {
   assert.equal(calcolaQuota({ a: [70, 0, 0], b: [100, 0, 0], dir: [0, -1, 0], dist: 5, prefisso: 'Ø' }).testo, 'Ø30');
   assert.equal(calcolaQuota({ a: [0, 0, 0], b: [6, 0, 0], dir: [0, 1, 0], dist: 5, testo: '≈6' }).testo, '≈6');
