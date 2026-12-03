@@ -1,0 +1,90 @@
+# I fogli dei «100 trucchi» — piano di implementazione
+
+> **Per chi esegue:** usare superpowers:subagent-driven-development o superpowers:executing-plans, un compito alla volta. I passi hanno la casella `- [ ]`.
+
+**Obiettivo:** aggiungere al sito i 48 fogli non ancora modellati e adattare la home a una settantina di schede.
+
+**Architettura:** invariata. Ogni dima è un modulo in `dime/` che esporta `id`, `foglio`, `nome`, `descrizione`, `opzioni`, `costruisci`. Un modulo senza DOM (`src/fogli.js`) ordina e cerca le dime; la home lo usa per il filtro. Uno strumento da riga di comando disegna le viste a fil di ferro di una dima, per confrontarle col PDF.
+
+**Stack:** HTML, CSS, moduli ES, Three.js in `vendor/`, test con `node --test`. Nessuna dipendenza nuova.
+
+**Specifica:** `docs/superpowers/specs/2026-12-03-cento-trucchi-design.md`.
+
+## Vincoli globali
+
+- Sito statico senza build, interfaccia in italiano, niente CDN.
+- I PDF restano fuori dal repository (`PDF/` è in `.gitignore`).
+- Gli `id` delle quattordici dime attuali non cambiano.
+- Le quote scritte sul foglio compaiono tutte nel modello, una volta sola anche se il foglio le ripete in più viste. Ciò che il foglio non quota è `stimata: true`, con una nota.
+- Commit con l'identità già configurata nel repository (`BlackwindITA`, email noreply). Push su `main` dopo ogni blocco.
+
+## Interfacce
+
+```js
+// dime/<id>.js — in più rispetto a oggi
+export const foglio = '48-54_1'; // sigla del riquadro; più pagine dello stesso foglio la condividono
+
+// dime/indice.js — ogni voce
+{ id, foglio, nome, descrizione, modulo }
+
+// src/fogli.js — senza DOM
+etichettaFoglio('48-54_1')            // → '48-54 · 1';  '24' → '24'
+confrontaFogli('9-14', '15-23_2')     // → negativo: ordina per primo numero, poi per parte
+normalizza('Battuta a 45°  ')         // → 'battuta a 45°' (minuscole, senza accenti, spazi ridotti)
+corrisponde(dima, 'guida 6')          // → true se ogni parola cercata è in sigla, etichetta, nome o descrizione
+
+// test/quote-del-disegno.js
+export const QUOTE_DEL_DISEGNO = { '<id>': [/* quote del foglio */] };
+export const INGOMBRO = { '<id>': [larghezza, altezza, profondità] };
+```
+
+Strumento di controllo:
+
+```
+node strumenti/anteprima.mjs <id> [cartella]
+```
+
+Scrive `<cartella>/<id>.svg` con quattro riquadri (Fronte, Lato, Sopra, assonometria): gli spigoli di ogni pezzo e, in rosso, le quote con la loro misura. Per guardarlo: `qlmanage -t -s 1600 -o <cartella> <cartella>/<id>.svg` produce un PNG.
+
+## Compiti
+
+### 0. Sigle, home, strumenti
+
+**File:** crea `src/fogli.js`, `test/fogli.test.js`, `test/quote-del-disegno.js`, `strumenti/anteprima.mjs`; modifica `dime/*.js` (le 14 attuali), `dime/indice.js`, `src/home.js`, `src/pagina.js`, `src/visualizzatore.js`, `index.html`, `dima.html`, `stile.css`, `test/dime.test.js`.
+
+- [ ] Test di `src/fogli.js` (`test/fogli.test.js`): etichetta con e senza parte; ordine `1 < 2 < 8 < 9-14 < 15-23_1 < 15-23_2 < 24 < 95-100_4`; `normalizza` toglie accenti e maiuscole; `corrisponde` trova per sigla («48»), per nome, per più parole, e non trova una parola assente. Farlo fallire, poi scrivere il modulo.
+- [ ] Aggiungere `foglio` alle 14 dime secondo la tabella della specifica; `indice.js` lo riporta in ogni voce.
+- [ ] Spostare `QUOTE_DEL_DISEGNO` e `INGOMBRO` in `test/quote-del-disegno.js`. In `test/dime.test.js` aggiungere: ogni dima ha `foglio`; l'elenco è in ordine secondo `confrontaFogli`.
+- [ ] In `dime/indice.js` e `test/quote-del-disegno.js` mettere un commento-àncora per blocco (`// Blocco A` … `// Blocco F`) separato da una riga vuota, nel punto in cui il blocco va inserito: blocchi A–D e i primi quattro fogli di E prima del 67, il resto dopo l'83.
+- [ ] Materiale `rosso` in `MATERIALI` (`src/visualizzatore.js`): `{ colori: [0xc44a44], ruvidezza: 0.7 }`.
+- [ ] Home: sigla sulla scheda (`.scheda__foglio`), campo `#cerca` con `corrisponde`, messaggio `#nessuna`, modello e miniatura costruiti all'ingresso nello schermo con `IntersectionObserver` (margine 300 px; senza `IntersectionObserver`, tutti subito). Riga di credito in fondo.
+- [ ] Pagina della dima: la sigla prima del titolo (`#foglio`) e in `document.title`.
+- [ ] `strumenti/anteprima.mjs`: usa `creaSpigoli` e `calcolaQuota`; proiezioni Fronte (x, y), Lato (−z, y, visto da destra), Sopra (x, z), assonometria; scala comune ai quattro riquadri.
+- [ ] `node --test` verde. Controllo nel browser di home (filtro, miniature che compaiono scorrendo) e di una pagina. Commit e push.
+
+### Blocchi A–F: i fogli
+
+Un compito per blocco; i fogli di ciascuno sono nella specifica. I blocchi sono indipendenti: toccano file diversi, più la propria àncora in `dime/indice.js` e in `test/quote-del-disegno.js`.
+
+Per ogni foglio:
+
+- [ ] Leggere il PDF a 150 dpi (`pdftoppm -r 150 -png`), ingrandendo le zone fitte. Elencare le quote scritte, vista per vista, togliendo le ripetizioni tra le viste.
+- [ ] Scrivere le quote attese in `test/quote-del-disegno.js` sotto l'àncora del blocco, e registrare il modulo in `dime/indice.js`. Il test «le quote sono esattamente quelle del disegno» deve fallire.
+- [ ] Scrivere `dime/<id>.js` sul modello delle dime esistenti (`dime/supporto-cerniera.js` per ferramenta e tondi, `dime/battuta-45.js` per pezzi inclinati, `dime/culla-v.js` per più parti affiancate). In testa al file, un commento dice che cosa mostra il foglio e come sono orientati i pezzi.
+  - `nome`: la forma e la misura principale. `descrizione`: una frase con le misure che distinguono la dima.
+  - Pezzi in legno: `tavola`. Tondi, viti, pomelli: `tondo`. Profili e sagome: `contorno`.
+  - Ferramenta semplificata con `ferramenta: true` e misure indicative; i doppioni `nascosto: true`.
+  - Parti che il foglio disegna separate: affiancate con `sposta`.
+  - Note: che le misure vengono dal disegno; ogni misura stimata; ogni punto del disegno non interpretato.
+- [ ] `node --test` verde.
+- [ ] `node strumenti/anteprima.mjs <id>` e confronto delle viste con il PDF: proporzioni, posizione di fori e asole, verso dei pezzi. Correggere finché coincidono.
+
+A fine blocco: controllo nel browser delle pagine nuove (3D e, dove l'anteprima lasciava dubbi, le viste piane), commit con l'elenco dei fogli, push.
+
+Dopo il blocco A, i blocchi B–F si possono affidare ad agenti in parallelo, ciascuno in un worktree separato; chi coordina unisce i rami in ordine, rivede le pagine e pubblica.
+
+### Verifica finale
+
+- [ ] `node --test` verde; `dime/indice.js` contiene 48 fogli nuovi (contare le sigle distinte: 60 in tutto).
+- [ ] Home nel browser: tutte le miniature, filtro, credito. Sito pubblicato raggiungibile.
+- [ ] Aggiornare `docs/superpowers/specs/2026-11-30-dime-3d-design.md` dove dice «dodici dime» e nella tabella dei file.
