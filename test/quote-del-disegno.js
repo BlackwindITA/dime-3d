@@ -5,6 +5,7 @@
 // calcolate dal modello (escluse le misure stimate, che nel disegno non ci sono).
 export const QUOTE_DEL_DISEGNO = {
   // Fogli 1–23
+  'guida-boccola': [12, 10, 30, 10, 20, 80, 22, 50],
 
   // Fogli 24–33
 

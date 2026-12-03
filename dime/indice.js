@@ -2,6 +2,7 @@
 // Per aggiungerne una: creare dime/<id>.js e aggiungerla qui, nel gruppo del suo foglio.
 
 // Fogli 1–23
+import * as guidaBoccola from './guida-boccola.js';
 
 // Fogli 24–33
 
@@ -33,6 +34,7 @@ import * as cullaV from './culla-v.js';
 
 export const dime = [
   // 1–23
+  guidaBoccola,
 
   // 24–33
 

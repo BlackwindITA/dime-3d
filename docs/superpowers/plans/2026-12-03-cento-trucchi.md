@@ -64,24 +64,33 @@ Scrive `<cartella>/<id>.svg` con quattro riquadri (Fronte, Lato, Sopra, assonome
 
 ### Blocchi A–F: i fogli
 
-Un compito per blocco; i fogli di ciascuno sono nella specifica. I blocchi sono indipendenti: toccano file diversi, più la propria àncora in `dime/indice.js` e in `test/quote-del-disegno.js`.
+Un compito per blocco; i fogli di ciascuno sono nella specifica. I blocchi sono indipendenti: toccano file diversi, più il proprio gruppo in `dime/indice.js` e in `test/quote-del-disegno.js`.
 
 Per ogni foglio:
 
-- [ ] Leggere il PDF a 150 dpi (`pdftoppm -r 150 -png`), ingrandendo le zone fitte. Elencare le quote scritte, vista per vista, togliendo le ripetizioni tra le viste.
-- [ ] Scrivere le quote attese in `test/quote-del-disegno.js` sotto l'àncora del blocco, e registrare il modulo in `dime/indice.js`. Il test «le quote sono esattamente quelle del disegno» deve fallire.
-- [ ] Scrivere `dime/<id>.js` sul modello delle dime esistenti (`dime/supporto-cerniera.js` per ferramenta e tondi, `dime/battuta-45.js` per pezzi inclinati, `dime/culla-v.js` per più parti affiancate). In testa al file, un commento dice che cosa mostra il foglio e come sono orientati i pezzi.
+- [ ] Leggere il foglio a 150 dpi, ingrandendo le zone fitte. Elencare le quote scritte, vista per vista, togliendo le ripetizioni tra le viste.
+- [ ] Scrivere `dime/<id>.js` sul modello di `dime/guida-boccola.js` (foglio 1), `dime/supporto-cerniera.js` (ferramenta e tondi), `dime/battuta-45.js` (pezzi inclinati), `dime/culla-v.js` (più parti affiancate). In testa al file, un commento dice che cosa mostra il foglio e come sono orientati i pezzi.
   - `nome`: la forma e la misura principale. `descrizione`: una frase con le misure che distinguono la dima.
-  - Pezzi in legno: `tavola`. Tondi, viti, pomelli: `tondo`. Profili e sagome: `contorno`.
+  - Pezzi in legno: `tavola`. Tondi, viti, pomelli: `tondo`. Profili e sagome: `contorno`; quelli che tornano in più dime stanno in `dime/ferramenta.js` (`contornoL`, `specchia`, `contornoManiglia`).
+  - Materiali: `multistrato` (predefinito), `legno`, `legnoScuro`, `alluminio`, `acciaio`, `acrilico`, `plastica`, `rosso`.
   - Ferramenta semplificata con `ferramenta: true` e misure indicative; i doppioni `nascosto: true`.
   - Parti che il foglio disegna separate: affiancate con `sposta`.
+  - Una quota con `alt` deve dare la stessa misura nei due modi: i suoi due punti differiscono lungo un solo asse.
   - Note: che le misure vengono dal disegno; ogni misura stimata; ogni punto del disegno non interpretato.
-- [ ] `node --test` verde.
-- [ ] `node strumenti/anteprima.mjs <cartella> <id>` e confronto delle viste con il PDF: proporzioni, posizione di fori e asole, verso dei pezzi. Correggere finché coincidono.
+- [ ] `node strumenti/registra.mjs <gruppo> <id> "<quote>"`: aggiunge la dima all'indice e le quote attese ai test.
+- [ ] `strumenti/controlla.sh <cartella> <id>`: test verdi, poi confronto dell'anteprima PNG con il foglio: proporzioni, posizione di fori e asole, verso dei pezzi. Correggere finché coincidono.
 
-A fine blocco: controllo nel browser delle pagine nuove (3D e, dove l'anteprima lasciava dubbi, le viste piane), commit con l'elenco dei fogli, push.
+A fine blocco: controllo nel browser delle pagine nuove (3D e, dove l'anteprima lasciava dubbi, le viste piane), commit con l'elenco dei fogli, push su `main`.
 
-Dopo il blocco A, i blocchi B–F si possono affidare ad agenti in parallelo, ciascuno in un worktree separato; chi coordina unisce i rami in ordine, rivede le pagine e pubblica.
+I blocchi B–F si possono affidare a un agente ciascuno; chi coordina rivede le anteprime, controlla nel browser e pubblica.
+
+### Stato ed esecuzione notturna (3 dicembre 2026)
+
+- Fatti: compito 0 (pubblicato) e foglio 1 (`guida-boccola`).
+- Il foglio 2 è in bozza, fuori dal repository: `bozze/blocco-maniglia.js`. Va riportato in `dime/`, registrato nel gruppo `1–23` con `[70, 30, 3, 30, 30, 180, 30]` e controllato con l'anteprima.
+- Su richiesta, il resto parte all'una di notte del 4 dicembre: tutti i fogli rimasti, in ordine di blocco, con push su `main` alla fine di ogni blocco senza chiedere conferma.
+- Se il limite d'uso interrompe il lavoro, un richiamo orario lo fa ripartire: quali fogli mancano si legge da `dime/indice.js` (le sigle presenti) e da `git status` (lavoro non registrato).
+- Le pagine dei fogli a 150 dpi stanno in una cartella temporanea della sessione. Se manca, si rifanno con `pdftoppm -r 150 -png "PDF/Le 100…/Combined 1-100 mm (A4).pdf" <cartella>/p`: la pagina N del combinato è l'N-esimo foglio in ordine di sigla.
 
 ### Verifica finale
 
