@@ -33,6 +33,8 @@ const MATERIALI = {
   alluminio: { colori: [0xb9bdc1], ruvidezza: 0.45 },
   acciaio: { colori: [0x8b9097], ruvidezza: 0.4 },
   acrilico: { colori: [0xc4eef3], ruvidezza: 0.15, opacita: 0.42 },
+  plastica: { colori: [0x3d3a38], ruvidezza: 0.6 },
+  rosso: { colori: [0xc44a44], ruvidezza: 0.7 }, // i pezzi che i disegni colorano di rosso
 };
 
 /** Generatore di numeri casuali ripetibile, così la venatura è sempre la stessa. */

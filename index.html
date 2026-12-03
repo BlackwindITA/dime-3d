@@ -19,8 +19,17 @@
   </header>
 
   <main>
+    <label class="cerca" for="cerca">
+      <span>Cerca per numero del foglio o per nome</span>
+      <input type="search" id="cerca" placeholder="per esempio 24, guida, cerniera" autocomplete="off">
+    </label>
     <ul id="elenco" class="elenco"></ul>
+    <p id="nessuna" class="nessuna" hidden>Nessuna dima trovata.</p>
   </main>
+
+  <footer class="piede">
+    <p>Disegni originali: YASUHIRO TV, «Le 100 migliori trucchi per utensili da falegnameria». Il numero di ogni scheda è quello del foglio nella serie.</p>
+  </footer>
 
   <script type="module" src="src/home.js"></script>
 </body>

@@ -5,6 +5,7 @@
 import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola } from './aiuti.js';
 
 export const id = 'battuta-45';
+export const foglio = '78-82_2';
 export const nome = 'Battuta a 45°';
 export const descrizione = 'Piastra 260 × 60 × 10 inclinata a 45° con due asole da 9, su una base 200 × 100 × 10 con foro M10 e tre nervature da 15.';
 

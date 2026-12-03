@@ -5,6 +5,7 @@
 import { DAVANTI, DESTRA, DIETRO, SINISTRA, SOTTO, quota, tavola } from './aiuti.js';
 
 export const id = 'battuta-squadra';
+export const foglio = '78-82_2';
 export const nome = 'Battuta a squadra';
 export const descrizione = 'Piastra 260 × 60 × 10 con due asole da 9, su una piastra verticale 200 × 50 × 10 con tre nervature da 15.';
 

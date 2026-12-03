@@ -41,7 +41,7 @@ export const INGOMBRO = { '<id>': [larghezza, altezza, profondità] };
 Strumento di controllo:
 
 ```
-node strumenti/anteprima.mjs <id> [cartella]
+node strumenti/anteprima.mjs <cartella> <id> [<id> …]
 ```
 
 Scrive `<cartella>/<id>.svg` con quattro riquadri (Fronte, Lato, Sopra, assonometria): gli spigoli di ogni pezzo e, in rosso, le quote con la loro misura. Per guardarlo: `qlmanage -t -s 1600 -o <cartella> <cartella>/<id>.svg` produce un PNG.
@@ -55,11 +55,11 @@ Scrive `<cartella>/<id>.svg` con quattro riquadri (Fronte, Lato, Sopra, assonome
 - [ ] Test di `src/fogli.js` (`test/fogli.test.js`): etichetta con e senza parte; ordine `1 < 2 < 8 < 9-14 < 15-23_1 < 15-23_2 < 24 < 95-100_4`; `normalizza` toglie accenti e maiuscole; `corrisponde` trova per sigla («48»), per nome, per più parole, e non trova una parola assente. Farlo fallire, poi scrivere il modulo.
 - [ ] Aggiungere `foglio` alle 14 dime secondo la tabella della specifica; `indice.js` lo riporta in ogni voce.
 - [ ] Spostare `QUOTE_DEL_DISEGNO` e `INGOMBRO` in `test/quote-del-disegno.js`. In `test/dime.test.js` aggiungere: ogni dima ha `foglio`; l'elenco è in ordine secondo `confrontaFogli`.
-- [ ] In `dime/indice.js` e `test/quote-del-disegno.js` mettere un commento-àncora per blocco (`// Blocco A` … `// Blocco F`) separato da una riga vuota, nel punto in cui il blocco va inserito: blocchi A–D e i primi quattro fogli di E prima del 67, il resto dopo l'83.
-- [ ] Materiale `rosso` in `MATERIALI` (`src/visualizzatore.js`): `{ colori: [0xc44a44], ruvidezza: 0.7 }`.
+- [ ] In `dime/indice.js` e `test/quote-del-disegno.js` mettere un commento-àncora per gruppo di fogli (`// Fogli 1–23`, `24–33`, `34–41`, `42–54`, `55–66`, `67–83`, `84–91`, `92–100`) separato da una riga vuota, nel punto in cui il gruppo va inserito.
+- [ ] Materiali `rosso` (`{ colori: [0xc44a44], ruvidezza: 0.7 }`) e `plastica` (`{ colori: [0x3d3a38], ruvidezza: 0.6 }`) in `MATERIALI` (`src/visualizzatore.js`).
 - [ ] Home: sigla sulla scheda (`.scheda__foglio`), campo `#cerca` con `corrisponde`, messaggio `#nessuna`, modello e miniatura costruiti all'ingresso nello schermo con `IntersectionObserver` (margine 300 px; senza `IntersectionObserver`, tutti subito). Riga di credito in fondo.
 - [ ] Pagina della dima: la sigla prima del titolo (`#foglio`) e in `document.title`.
-- [ ] `strumenti/anteprima.mjs`: usa `creaSpigoli` e `calcolaQuota`; proiezioni Fronte (x, y), Lato (−z, y, visto da destra), Sopra (x, z), assonometria; scala comune ai quattro riquadri.
+- [ ] `strumenti/anteprima.mjs`: usa `creaSpigoli` e `calcolaQuota`; proiezioni Fronte (x, y), Lato (−z, y, visto da destra), Sopra (x, z), assonometria; ogni riquadro ha la sua scala.
 - [ ] `node --test` verde. Controllo nel browser di home (filtro, miniature che compaiono scorrendo) e di una pagina. Commit e push.
 
 ### Blocchi A–F: i fogli
@@ -77,7 +77,7 @@ Per ogni foglio:
   - Parti che il foglio disegna separate: affiancate con `sposta`.
   - Note: che le misure vengono dal disegno; ogni misura stimata; ogni punto del disegno non interpretato.
 - [ ] `node --test` verde.
-- [ ] `node strumenti/anteprima.mjs <id>` e confronto delle viste con il PDF: proporzioni, posizione di fori e asole, verso dei pezzi. Correggere finché coincidono.
+- [ ] `node strumenti/anteprima.mjs <cartella> <id>` e confronto delle viste con il PDF: proporzioni, posizione di fori e asole, verso dei pezzi. Correggere finché coincidono.
 
 A fine blocco: controllo nel browser delle pagine nuove (3D e, dove l'anteprima lasciava dubbi, le viste piane), commit con l'elenco dei fogli, push.
 

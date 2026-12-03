@@ -6,6 +6,7 @@ import { DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola, tondo } from './aiuti.js
 import { foriBaseFresa, NOTA_FORI_BASE } from './fresa.js';
 
 export const id = 'supporto-cerniera';
+export const foglio = '70';
 export const nome = 'Supporto a cerniera';
 export const descrizione = 'Due montanti 15 × 30 × 160 incernierati in basso e stretti da una vite M6, con piastra 90 × 90 × 12 e foro Ø26.';
 

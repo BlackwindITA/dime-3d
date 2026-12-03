@@ -5,6 +5,7 @@
 import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola } from './aiuti.js';
 
 export const id = 'listello-sagoma';
+export const foglio = '78-82_2';
 export const nome = 'Listello forato e sagoma a punta';
 export const descrizione = 'Listello 200 × 30 × 25 e sagoma a punta 130 × 125 × 15, con la stessa foratura: due M6 a 100 mm.';
 

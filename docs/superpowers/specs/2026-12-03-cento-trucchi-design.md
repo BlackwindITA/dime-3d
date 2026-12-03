@@ -14,8 +14,8 @@ Il formato delle dime, il motore e i vincoli restano quelli di `2026-11-30-dime-
 | B | 24, 26, 27, 28, 30, 31, 32, 33 |
 | C | 34, 35, 36, 37, 38, 39, 40, 41 |
 | D | 42, 43, 44, 45, 46-47, 48-54_1, 48-54_2, 48-54_3 |
-| E | 55-57, 60, 62-63, 65-66, 84, 86, 92, 93-94 |
-| F | 87-91_1, 87-91_2, 87-91_3, 95-100_1, 95-100_2, 95-100_3, 95-100_4 |
+| E | 55-57, 60, 62-63, 65-66, 84, 86, 87-91_1, 87-91_2, 87-91_3 |
+| F | 92, 93-94, 95-100_1, 95-100_2, 95-100_3, 95-100_4 |
 
 Gli ultimi quattro file si chiamano `96-100_*` ma il riquadro sul foglio dice `95-100_*`: vale il riquadro.
 
@@ -57,7 +57,7 @@ Gli ultimi quattro file si chiamano `96-100_*` ma il riquadro sul foglio dice `9
 - Le quote scritte sul foglio compaiono tutte nel modello, una volta sola anche se il foglio le ripete in più viste.
 - Ciò che il foglio non quota è `stimata`, con una nota in pagina.
 - Ferramenta in forma semplificata, marcata `ferramenta`, con misure indicative: morsetti a leva, guide lineari, maniglie, cerniere, molle, viti, pomelli. I profili in alluminio quotati sono pezzi normali, in materiale `alluminio`.
-- I pezzi che i disegni colorano di rosso usano un materiale nuovo, `rosso`: è l'unica aggiunta prevista al visualizzatore. Le linee rosse di taglio non si modellano: le descrive una nota.
+- I pezzi che i disegni colorano di rosso usano un materiale nuovo, `rosso`; maniglie e pomelli scuri usano `plastica`. Sono le uniche aggiunte previste al visualizzatore. Le linee rosse di taglio non si modellano: le descrive una nota.
 - Per il resto il motore non cambia. Se un foglio richiede una funzione nuova, la modifica è la più piccola possibile e ha il suo test.
 
 ## Verifica

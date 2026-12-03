@@ -7,6 +7,7 @@ import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, sposta, tavola, tondo }
 import { foriBaseFresa, NOTA_FORI_BASE } from './fresa.js';
 
 export const id = 'piastra-asola';
+export const foglio = '71-72';
 export const nome = 'Piastra con asola 90 × 300';
 export const descrizione = 'Piastra 90 × 300 × 10 con asola e foro Ø36, più cursore col perno e squadretta di battuta in alluminio da 3 mm.';
 

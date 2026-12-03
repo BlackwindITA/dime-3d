@@ -5,6 +5,7 @@ import { DAVANTI, DESTRA, DIETRO, SINISTRA, SOPRA, SOTTO, quota, tavola, tondo }
 import { foriBaseFresa, NOTA_FORI_BASE } from './fresa.js';
 
 export const id = 'piastra-acrilico';
+export const foglio = '78-82_1';
 export const nome = 'Piastra in acrilico 260 × 130';
 export const descrizione = 'Piastra trasparente 260 × 130 × 10 con foro Ø36, fori filettati M8 e M10 e due pomelli Ø30 × 90.';
 

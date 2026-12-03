@@ -6,6 +6,7 @@
 import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola } from './aiuti.js';
 
 export const id = 'culla-v';
+export const foglio = '83';
 export const nome = 'Culla a V da 400';
 export const descrizione = 'Tavola lunga 400 × 80 e tavola corta a 45° sotto un piano 120 × 200 in due strati da 9, con cornice e asola per la fresa.';
 

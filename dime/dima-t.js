@@ -4,6 +4,7 @@
 // La base occupa z da 0 a 9, il montante le sta davanti (z da 9 a 18).
 
 export const id = 'dima-t';
+export const foglio = '67';
 export const nome = 'Dima a T';
 export const descrizione = 'Base 200 × 70 con montante 70 × 200, due fori Ø30 e Ø20. Multistrato da 9 mm.';
 

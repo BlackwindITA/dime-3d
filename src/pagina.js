@@ -1,5 +1,6 @@
 // Pagina di una dima: collega il visualizzatore ai comandi, alla lista pezzi e alle note.
 import { trovaDima } from '../dime/indice.js';
+import { etichettaFoglio } from './fogli.js';
 import { formattaMisura } from './quote.js';
 import { creaVisualizzatore } from './visualizzatore.js';
 
@@ -69,7 +70,11 @@ function avvia() {
     return;
   }
 
-  document.title = `${dima.nome} — Dime 3D`;
+  const foglio = etichettaFoglio(dima.foglio);
+  document.title = `${foglio} · ${dima.nome} — Dime 3D`;
+  $('#foglio').textContent = foglio;
+  $('#foglio').title = `Foglio ${foglio} della serie`;
+  $('#foglio').hidden = false;
   $('#titolo').textContent = dima.nome;
   $('#descrizione').textContent = dima.descrizione;
 

@@ -5,6 +5,7 @@
 import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola } from './aiuti.js';
 
 export const id = 'guida-700';
+export const foglio = '76';
 export const nome = 'Guida da 700 con profili a L';
 export const descrizione = 'Due profili a L in alluminio 30 × 30 × 3 lunghi 700, tenuti da due blocchetti di legno 70 × 90, con una gamba 45 × 240 × 30.';
 

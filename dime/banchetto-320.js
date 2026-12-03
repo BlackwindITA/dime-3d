@@ -6,6 +6,7 @@
 import { DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola, tondo } from './aiuti.js';
 
 export const id = 'banchetto-320';
+export const foglio = '77';
 export const nome = 'Banchetto 320 × 135';
 export const descrizione = 'Piano 320 × 135 in due strati da 9 con canale largo 90 e asola, su una gamba alta 320, un fianco corto e un pannello posteriore.';
 

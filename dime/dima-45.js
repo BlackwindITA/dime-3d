@@ -4,6 +4,7 @@
 import { DAVANTI, DESTRA, SINISTRA, SOTTO, quota, tavola } from './aiuti.js';
 
 export const id = 'dima-45';
+export const foglio = '68';
 export const nome = 'Dima a 45°';
 export const descrizione = 'Base 360 × 70 con braccio 250 × 70 inclinato a 45°, fori Ø30 e Ø20. Multistrato da 9 mm.';
 

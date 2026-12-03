@@ -5,6 +5,7 @@ import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola } from './aiuti.
 import { foriBaseFresa, NOTA_FORI_BASE } from './fresa.js';
 
 export const id = 'tavola-400';
+export const foglio = '73-75_1';
 export const nome = 'Tavola 400 × 400 con guide';
 export const descrizione = 'Tavola 400 × 400 con foro Ø30 e due asole, più due listelli di guida 20 × 332 sul retro. Spessore 15 mm.';
 

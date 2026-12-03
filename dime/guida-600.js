@@ -4,6 +4,7 @@
 import { DAVANTI, DESTRA, SINISTRA, SOPRA, SOTTO, quota, tavola } from './aiuti.js';
 
 export const id = 'guida-600';
+export const foglio = '69';
 export const nome = 'Guida lunga 600';
 export const descrizione = 'Tavola 600 × 150 con asola lunga, listello 600 × 70 e montante 70 × 200. Tre strati da 9 mm.';
 

@@ -5,6 +5,7 @@
 import { DAVANTI, DESTRA, DIETRO, SINISTRA, SOPRA, SOTTO, quota, sposta, tavola } from './aiuti.js';
 
 export const id = 'telaio-h';
+export const foglio = '73-75_2';
 export const nome = 'Telaio a H da 480';
 export const descrizione = 'Traversa 480 × 40 × 40 con due testate 40 × 200 × 15, una tavola 480 × 120 × 12 e due chiavette 30 × 12 × 6.';
 
