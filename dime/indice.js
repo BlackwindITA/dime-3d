@@ -54,6 +54,10 @@ import * as battutaGuidaT800 from './battuta-guida-t-800.js';
 import * as squadretta140BloccoV from './squadretta-140-blocco-v.js';
 
 // Fogli 55–66
+import * as blocchettiLama70 from './blocchetti-lama-70.js';
+import * as bloccoDueLame300 from './blocco-due-lame-300.js';
+import * as staffaPiatto210 from './staffa-piatto-210.js';
+import * as battutaL65 from './battuta-l-65.js';
 
 // Fogli 67–83
 import * as dimaT from './dima-t.js';
@@ -129,6 +133,10 @@ export const dime = [
   squadretta140BloccoV,
 
   // 55–66
+  blocchettiLama70,
+  bloccoDueLame300,
+  staffaPiatto210,
+  battutaL65,
 
   // 67–83
   dimaT,
