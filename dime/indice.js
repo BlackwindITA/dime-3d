@@ -47,6 +47,11 @@ import * as ponteCanale800 from './ponte-canale-800.js';
 import * as pianoPonte400 from './piano-ponte-400.js';
 import * as baseAlberi640 from './base-alberi-640.js';
 import * as tavoletteFori160 from './tavolette-fori-160.js';
+import * as pianoBraccio320 from './piano-braccio-320.js';
+import * as piastrineIncavo168 from './piastrine-incavo-168.js';
+import * as piastraAsole300 from './piastra-asole-300.js';
+import * as battutaGuidaT800 from './battuta-guida-t-800.js';
+import * as squadretta140BloccoV from './squadretta-140-blocco-v.js';
 
 // Fogli 55–66
 
@@ -117,6 +122,11 @@ export const dime = [
   pianoPonte400,
   baseAlberi640,
   tavoletteFori160,
+  pianoBraccio320,
+  piastrineIncavo168,
+  piastraAsole300,
+  battutaGuidaT800,
+  squadretta140BloccoV,
 
   // 55–66
 

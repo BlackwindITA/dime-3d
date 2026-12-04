@@ -33,6 +33,41 @@ export function contornoEsagono(chiave) {
   });
 }
 
+/** Rettangolo con gli angoli tondi di raggio `r`, tra (x0, y0) e (x1, y1): una finestra o una piastrina. */
+export function rettangoloTondo(x0, y0, x1, y1, r, passi = 8) {
+  const centri = [[x1 - r, y0 + r, -90], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 90], [x0 + r, y0 + r, 180]];
+  return centri.flatMap(([cx, cy, inizio]) =>
+    Array.from({ length: passi + 1 }, (_, i) => {
+      const angolo = ((inizio + (i * 90) / passi) * Math.PI) / 180;
+      return [cx + r * Math.cos(angolo), cy + r * Math.sin(angolo)];
+    }),
+  );
+}
+
+/**
+ * Sezione di una guida a T (profilo a C in alluminio) con l'angolo in (0, 0): larga `larghezza`
+ * su x, profonda `profondita` su y, con la gola aperta in alto (a y = profondita) larga `gola`.
+ * `parete` è lo spessore di fianchi e labbri, `fondo` quello del fondo.
+ */
+export function contornoGuidaT(larghezza, profondita, { gola = larghezza / 2, parete = 2, fondo = 2.5 } = {}) {
+  const labbro = (larghezza - gola) / 2;
+  return [
+    [0, 0], [larghezza, 0], [larghezza, profondita], [larghezza - labbro, profondita],
+    [larghezza - labbro, profondita - parete], [larghezza - parete, profondita - parete], [larghezza - parete, fondo],
+    [parete, fondo], [parete, profondita - parete], [labbro, profondita - parete], [labbro, profondita], [0, profondita],
+  ];
+}
+
+/** Pomello a stella visto di fronte, centrato in (0, 0): diametro `d` sulle punte, `punte` lobi tondi. */
+export function contornoPomelloAStella(d, punte = 7, passi = 18) {
+  const raggio = d / 2;
+  return Array.from({ length: punte * passi }, (_, i) => {
+    const angolo = (i / (punte * passi)) * Math.PI * 2;
+    const r = raggio * (0.86 + 0.14 * Math.cos(punte * angolo));
+    return [r * Math.cos(angolo), r * Math.sin(angolo)];
+  });
+}
+
 // --- Pezzi orientati -------------------------------------------------------------------------
 
 const inRadianti = (gradi) => (gradi * Math.PI) / 180;
