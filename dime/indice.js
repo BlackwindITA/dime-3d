@@ -23,6 +23,14 @@ import * as squadrettaT150 from './squadretta-t-150.js';
 import * as squadrettaRondella140 from './squadretta-rondella-140.js';
 
 // Fogli 24–33
+import * as squadraT280 from './squadra-t-280.js';
+import * as squadraT280Taglio45 from './squadra-t-280-taglio-45.js';
+import * as squadra45350 from './squadra-45-350.js';
+import * as squadraT295 from './squadra-t-295.js';
+import * as travettiL500 from './travetti-l-500.js';
+import * as squadraT700 from './squadra-t-700.js';
+import * as guida1200 from './guida-1200.js';
+import * as baseMorsetto410 from './base-morsetto-410.js';
 
 // Fogli 34–41
 
@@ -73,6 +81,14 @@ export const dime = [
   squadrettaRondella140,
 
   // 24–33
+  squadraT280,
+  squadraT280Taglio45,
+  squadra45350,
+  squadraT295,
+  travettiL500,
+  squadraT700,
+  guida1200,
+  baseMorsetto410,
 
   // 34–41
 
