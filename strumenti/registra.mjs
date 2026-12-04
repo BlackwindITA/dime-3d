@@ -20,7 +20,10 @@ const variabile = /^\d/.test(camello) ? `d${camello}` : camello;
 function inserisci(testo, ancora, riga) {
   const inizio = testo.indexOf(ancora);
   if (inizio < 0) throw new Error(`Gruppo non trovato: ${ancora.trim()}`);
-  const fine = testo.indexOf('\n\n', inizio); // la riga vuota che chiude il gruppo
+  // Il gruppo finisce alla riga vuota che lo segue o, per l'ultimo, alla parentesi che chiude l'elenco.
+  const dopo = testo.slice(inizio).search(/\n(?=\n|\]|\})/);
+  if (dopo < 0) throw new Error(`Fine del gruppo non trovata: ${ancora.trim()}`);
+  const fine = inizio + dopo;
   return `${testo.slice(0, fine)}\n${riga}${testo.slice(fine)}`;
 }
 

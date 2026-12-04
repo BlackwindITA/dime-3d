@@ -92,6 +92,13 @@ I blocchi B–F si possono affidare a un agente ciascuno; chi coordina rivede le
 - Se il limite d'uso interrompe il lavoro, un richiamo orario lo fa ripartire: quali fogli mancano si legge da `dime/indice.js` (le sigle presenti) e da `git status` (lavoro non registrato).
 - Le pagine dei fogli a 150 dpi stanno in una cartella temporanea della sessione. Se manca, si rifanno con `pdftoppm -r 150 -png "PDF/Le 100…/Combined 1-100 mm (A4).pdf" <cartella>/p`: la pagina N del combinato è l'N-esimo foglio in ordine di sigla.
 
+### Esito (4 dicembre 2026)
+
+- Tutti i 48 fogli sono modellati e pubblicati: 60 sigle distinte, 76 pagine, `node --test` verde (423 test).
+- Fogli divisi in più pagine: 8, 9-14 (cinque oggetti), 15-23_3, 15-23_4, 15-23_5 (quattro), 48-54_3, 84 (tre), 95-100_2.
+- `strumenti/registra.mjs` sbagliava sull'ultimo gruppo dell'elenco (nessuna riga vuota dopo): corretto.
+- Le misure stimate e i punti non interpretati sono nelle `note` di ogni dima.
+
 ### Verifica finale
 
 - [ ] `node --test` verde; `dime/indice.js` contiene 48 fogli nuovi (contare le sigle distinte: 60 in tutto).
