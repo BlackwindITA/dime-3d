@@ -43,6 +43,10 @@ import * as slittaSponde400 from './slitta-sponde-400.js';
 import * as culla45450 from './culla-45-450.js';
 
 // Fogli 42–54
+import * as ponteCanale800 from './ponte-canale-800.js';
+import * as pianoPonte400 from './piano-ponte-400.js';
+import * as baseAlberi640 from './base-alberi-640.js';
+import * as tavoletteFori160 from './tavolette-fori-160.js';
 
 // Fogli 55–66
 
@@ -109,6 +113,10 @@ export const dime = [
   culla45450,
 
   // 42–54
+  ponteCanale800,
+  pianoPonte400,
+  baseAlberi640,
+  tavoletteFori160,
 
   // 55–66
 
