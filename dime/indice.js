@@ -33,6 +33,10 @@ import * as guida1200 from './guida-1200.js';
 import * as baseMorsetto410 from './base-morsetto-410.js';
 
 // Fogli 34–41
+import * as piastraIncavo274 from './piastra-incavo-274.js';
+import * as baseFessura520 from './base-fessura-520.js';
+import * as blocco4590 from './blocco-45-90.js';
+import * as pianoFinestra360 from './piano-finestra-360.js';
 
 // Fogli 42–54
 
@@ -91,6 +95,10 @@ export const dime = [
   baseMorsetto410,
 
   // 34–41
+  piastraIncavo274,
+  baseFessura520,
+  blocco4590,
+  pianoFinestra360,
 
   // 42–54
 
