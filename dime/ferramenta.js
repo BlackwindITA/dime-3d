@@ -68,6 +68,25 @@ export function contornoPomelloAStella(d, punte = 7, passi = 18) {
   });
 }
 
+/**
+ * Strati, dal basso, di una piastra spessa `spessore` con una gola tonda sotto un bordo: un quarto
+ * di cerchio di raggio `raggio` col centro sullo spigolo inferiore, reso a gradini alti `passo`.
+ * `taglio(rientro)` dà l'anello da togliere allo strato in cui la gola rientra di `rientro` mm dal
+ * bordo; `livelli` sono altre altezze a cui dividere gli strati (il fondo di una sede, di un foro
+ * cieco) e `completa(strato, inizio, fine)` vi aggiunge fori e sedi.
+ */
+export function stratiConGola(spessore, raggio, taglio, { livelli = [], passo = 1, completa = (strato) => strato } = {}) {
+  const gradini = Array.from({ length: Math.floor(raggio / passo) + 1 }, (_, k) => k * passo);
+  const confini = [...new Set([0, ...gradini, raggio, ...livelli, spessore])].filter((y) => y <= spessore).sort((m, n) => m - n);
+  return confini.slice(1).map((fine, i) => {
+    const inizio = confini[i];
+    const mezzo = (inizio + fine) / 2;
+    const strato = { s: fine - inizio };
+    if (mezzo < raggio) strato.tagli = [taglio(Math.sqrt(raggio ** 2 - mezzo ** 2))];
+    return completa(strato, inizio, fine);
+  });
+}
+
 // --- Pezzi orientati -------------------------------------------------------------------------
 
 const inRadianti = (gradi) => (gradi * Math.PI) / 180;

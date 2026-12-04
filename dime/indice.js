@@ -76,6 +76,13 @@ import * as listelloSagoma from './listello-sagoma.js';
 import * as cullaV from './culla-v.js';
 
 // Fogli 84–91
+import * as tavolette220BloccoForo65 from './tavolette-220-blocco-foro-65.js';
+import * as tavole400Foro38 from './tavole-400-foro-38.js';
+import * as pannelli500Disco350 from './pannelli-500-disco-350.js';
+import * as piastra385StaffaU82 from './piastra-385-staffa-u-82.js';
+import * as piastra200ProfiliL200 from './piastra-200-profili-l-200.js';
+import * as battutaL314ProfiliAsola from './battuta-l-314-profili-asola.js';
+import * as basamento308Pannelli120 from './basamento-308-pannelli-120.js';
 
 // Fogli 92–100
 
@@ -155,6 +162,13 @@ export const dime = [
   cullaV,
 
   // 84–91
+  tavolette220BloccoForo65,
+  tavole400Foro38,
+  pannelli500Disco350,
+  piastra385StaffaU82,
+  piastra200ProfiliL200,
+  battutaL314ProfiliAsola,
+  basamento308Pannelli120,
 
   // 92–100
 ].map((modulo) => ({
