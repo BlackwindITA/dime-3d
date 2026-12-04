@@ -22,3 +22,12 @@ export function contornoManiglia(l, h, piede = 24, spessore = 7) {
     [l - smusso, h - smusso], [l - 2 * smusso, h], [2 * smusso, h], [smusso, h - smusso],
   ];
 }
+
+/** Esagono di una testa di vite o di un dado, centrato in (0, 0): `chiave` è la misura tra due facce opposte. */
+export function contornoEsagono(chiave) {
+  const raggio = chiave / Math.sqrt(3);
+  return Array.from({ length: 6 }, (_, i) => {
+    const angolo = Math.PI / 6 + (i * Math.PI) / 3;
+    return [raggio * Math.cos(angolo), raggio * Math.sin(angolo)];
+  });
+}

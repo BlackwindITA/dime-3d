@@ -4,6 +4,23 @@
 // Fogli 1–23
 import * as guidaBoccola from './guida-boccola.js';
 import * as bloccoManiglia from './blocco-maniglia.js';
+import * as staffaU100 from './staffa-u-100.js';
+import * as tavoleCerniera400 from './tavole-cerniera-400.js';
+import * as barraM12180 from './barra-m12-180.js';
+import * as bloccoFori140 from './blocco-fori-140.js';
+import * as blocco45140 from './blocco-45-140.js';
+import * as bloccoV140 from './blocco-v-140.js';
+import * as piastrinaAsola140 from './piastrina-asola-140.js';
+import * as listelliM8400 from './listelli-m8-400.js';
+import * as disco150SagomaL from './disco-150-sagoma-l.js';
+import * as cassettaRullo57 from './cassetta-rullo-57.js';
+import * as pianoGamba400 from './piano-gamba-400.js';
+import * as rulli47 from './rulli-47.js';
+import * as piastraForo50 from './piastra-foro-50.js';
+import * as piastrinaFori160 from './piastrina-fori-160.js';
+import * as mensolaAsola350 from './mensola-asola-350.js';
+import * as squadrettaT150 from './squadretta-t-150.js';
+import * as squadrettaRondella140 from './squadretta-rondella-140.js';
 
 // Fogli 24–33
 
@@ -37,6 +54,23 @@ export const dime = [
   // 1–23
   guidaBoccola,
   bloccoManiglia,
+  staffaU100,
+  tavoleCerniera400,
+  barraM12180,
+  bloccoFori140,
+  blocco45140,
+  bloccoV140,
+  piastrinaAsola140,
+  listelliM8400,
+  disco150SagomaL,
+  cassettaRullo57,
+  pianoGamba400,
+  rulli47,
+  piastraForo50,
+  piastrinaFori160,
+  mensolaAsola350,
+  squadrettaT150,
+  squadrettaRondella140,
 
   // 24–33
 
