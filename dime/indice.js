@@ -85,6 +85,13 @@ import * as battutaL314ProfiliAsola from './battuta-l-314-profili-asola.js';
 import * as basamento308Pannelli120 from './basamento-308-pannelli-120.js';
 
 // Fogli 92–100
+import * as profiloL90AsolaSpigolo from './profilo-l-90-asola-spigolo.js';
+import * as squadretta100PiastraC150 from './squadretta-100-piastra-c-150.js';
+import * as piatto500Foro44 from './piatto-500-foro-44.js';
+import * as rullo46TubiQuadriMolla from './rullo-46-tubi-quadri-molla.js';
+import * as lamiere135AsoleAngolare65 from './lamiere-135-asole-angolare-65.js';
+import * as piano400PiastraL160Rullo55 from './piano-400-piastra-l-160-rullo-55.js';
+import * as base400Piano200Squadra160 from './base-400-piano-200-squadra-160.js';
 
 export const dime = [
   // 1–23
@@ -171,6 +178,13 @@ export const dime = [
   basamento308Pannelli120,
 
   // 92–100
+  profiloL90AsolaSpigolo,
+  squadretta100PiastraC150,
+  piatto500Foro44,
+  rullo46TubiQuadriMolla,
+  lamiere135AsoleAngolare65,
+  piano400PiastraL160Rullo55,
+  base400Piano200Squadra160,
 ].map((modulo) => ({
   id: modulo.id,
   foglio: modulo.foglio,
