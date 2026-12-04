@@ -6,6 +6,7 @@
 export const QUOTE_DEL_DISEGNO = {
   // Fogli 1–23
   'guida-boccola': [12, 10, 30, 10, 20, 80, 22, 50],
+  'blocco-maniglia': [70, 30, 3, 30, 30, 180, 30],
 
   // Fogli 24–33
 

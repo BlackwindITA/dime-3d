@@ -3,6 +3,7 @@
 
 // Fogli 1–23
 import * as guidaBoccola from './guida-boccola.js';
+import * as bloccoManiglia from './blocco-maniglia.js';
 
 // Fogli 24–33
 
@@ -35,6 +36,7 @@ import * as cullaV from './culla-v.js';
 export const dime = [
   // 1–23
   guidaBoccola,
+  bloccoManiglia,
 
   // 24–33
 
