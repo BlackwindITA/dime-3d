@@ -7,7 +7,8 @@
 // col bordo davanti, e il morsetto è in piedi sul blocco col braccio verso dietro.
 // La vista grande del foglio guarda le tavole da sotto: per questo vi si vede il bordo della
 // tavola corta e non il blocco. Quella di fianco è ribaltata accanto a essa, col sotto a sinistra.
-import { DAVANTI, DESTRA, DIETRO, SINISTRA, SOPRA, SOTTO, quota, tavola, tondo } from './aiuti.js';
+import { DAVANTI, DESTRA, DIETRO, SINISTRA, SOPRA, SOTTO, quota, tavola } from './aiuti.js';
+import { morsettoALeva } from './ferramenta.js';
 
 export const id = 'base-morsetto-410';
 export const foglio = '33';
@@ -24,30 +25,6 @@ const BLOCCO = { l: 150, p: 40, h: 25 };
 const TAGLIO = 20; // distanza della linea rossa dall'estremità destra della tavola lunga: non quotata, letta dal disegno
 // Morsetto: non quotato, misure e posizione lette dal disegno.
 const MORSETTO = { dallaTesta: 20, dalDavanti: 26, altezza: 83 };
-
-/**
- * Morsetto a leva verticale, semplificato: piastra, supporto, leva con impugnatura rossa, braccio
- * orizzontale e vite di pressione col tampone. `piede` è il punto della superficie d'appoggio
- * sotto il centro del supporto; il braccio va verso dietro (−z) e il tampone scende di
- * 8 mm sotto la superficie d'appoggio, a 32 mm dal supporto. Misure indicative.
- */
-function morsettoALeva(idPezzo, [x, y, z], extra = {}) {
-  const comune = { ferramenta: true, ...extra };
-  const muto = { ...comune, nome: '', nascosto: true };
-  return [
-    {
-      ...tavola({ id: idPezzo, nome: 'Morsetto a leva verticale', l: 36, h: 28, s: 3, piano: 'sopra', a: [x - 18, y, z - 14], materiale: 'acciaio' }),
-      ...comune,
-      misure: `piastra circa 36 × 28 mm, alto circa ${MORSETTO.altezza} mm`,
-    },
-    { ...tavola({ id: `${idPezzo}-supporto`, l: 15, h: 20, s: 16, a: [x - 7.5, y + 3, z - 8], materiale: 'acciaio' }), ...muto },
-    { ...tavola({ id: `${idPezzo}-leva`, l: 15, h: 26, s: 8, a: [x - 7.5, y + 23, z - 4], materiale: 'acciaio' }), ...muto },
-    { ...tondo({ id: `${idPezzo}-impugnatura`, d: 12, lunghezza: MORSETTO.altezza - 49, centro: [x, y + 49, z], asse: 'y', materiale: 'rosso' }), ...muto },
-    { ...tavola({ id: `${idPezzo}-braccio`, l: 10, h: 32, s: 8, piano: 'sopra', a: [x - 5, y + 13, z - 38], materiale: 'acciaio' }), ...muto },
-    { ...tondo({ id: `${idPezzo}-vite`, d: 6, lunghezza: 32, centro: [x, y + 4, z - 32], asse: 'y', materiale: 'acciaio' }), ...muto },
-    { ...tondo({ id: `${idPezzo}-tampone`, d: 14, lunghezza: 12, centro: [x, y - 8, z - 32], asse: 'y', materiale: 'plastica' }), ...muto },
-  ];
-}
 
 export function costruisci() {
   const zFronte = P; // 250

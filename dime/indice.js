@@ -37,6 +37,10 @@ import * as piastraIncavo274 from './piastra-incavo-274.js';
 import * as baseFessura520 from './base-fessura-520.js';
 import * as blocco4590 from './blocco-45-90.js';
 import * as pianoFinestra360 from './piano-finestra-360.js';
+import * as listelloIncavo480 from './listello-incavo-480.js';
+import * as pannelloMorsetti600 from './pannello-morsetti-600.js';
+import * as slittaSponde400 from './slitta-sponde-400.js';
+import * as culla45450 from './culla-45-450.js';
 
 // Fogli 42–54
 
@@ -99,6 +103,10 @@ export const dime = [
   baseFessura520,
   blocco4590,
   pianoFinestra360,
+  listelloIncavo480,
+  pannelloMorsetti600,
+  slittaSponde400,
+  culla45450,
 
   // 42–54
 
